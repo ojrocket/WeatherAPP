@@ -51,30 +51,32 @@ class WeatherApp(QWidget):
         self.setMinimumWidth(520)
 
         root = QVBoxLayout()
-        root.setSpacing(14)
-        root.setContentsMargins(18, 18, 18, 18)
+        root.setSpacing(10)
+        root.setContentsMargins(20, 20, 20, 20)
 
-        # --- Header card ---
+        # --- Header --- (single row, not a separate card to reduce clutter)
         header = QFrame(self)
         header.setObjectName("header")
         header.setFrameShape(QFrame.StyledPanel)
-        header_layout = QVBoxLayout(header)
-        header_layout.setSpacing(6)
-        header_layout.setContentsMargins(16, 14, 16, 14)
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(16, 10, 16, 10)
+        header_layout.setSpacing(10)
 
-        self.title_label.setAlignment(Qt.AlignCenter)
-        font1 = QFont("Calibri", 26, QFont.Bold)
+        self.title_label.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
+        self.title_label.setObjectName("title")
+        font1 = QFont("Calibri", 22, QFont.Bold)
         self.title_label.setFont(font1)
 
-        self.subtitle_label.setAlignment(Qt.AlignCenter)
-        font2 = QFont("Calibri", 14)
+        self.subtitle_label.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
+        self.subtitle_label.setObjectName("subtitle")
+        font2 = QFont("Calibri", 12)
         self.subtitle_label.setFont(font2)
-        self.subtitle_label.setStyleSheet("color: #d7e3ff;")
 
         header_layout.addWidget(self.title_label)
         header_layout.addWidget(self.subtitle_label)
+        header_layout.addStretch(1)
 
-        # --- Input row card ---
+        # --- Main card ---
         card = QFrame(self)
         card.setObjectName("card")
         card.setFrameShape(QFrame.StyledPanel)
@@ -82,37 +84,40 @@ class WeatherApp(QWidget):
         card_layout.setSpacing(12)
         card_layout.setContentsMargins(16, 16, 16, 16)
 
-        input_row = QHBoxLayout()
-        input_row.setSpacing(10)
+        # City row
+        city_row = QHBoxLayout()
+        city_row.setSpacing(10)
 
         self.city_input.setObjectName("cityinput")
-        self.city_input.setAlignment(Qt.AlignCenter)
+        self.city_input.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+        self.city_input.setMinimumHeight(38)
 
         self.get_weather_button.setObjectName("webutton")
         self.get_weather_button.setCursor(Qt.PointingHandCursor)
+        self.get_weather_button.setMinimumHeight(38)
 
-        input_row.addWidget(self.city_input, 1)
-        input_row.addWidget(self.get_weather_button, 0)
+        city_row.addWidget(self.city_input, 1)
+        city_row.addWidget(self.get_weather_button, 0)
 
-        # --- Weather result row/card ---
+        # Result row (clean and centered)
         result_row = QHBoxLayout()
-        result_row.setSpacing(18)
+        result_row.setSpacing(24)
 
         left = QVBoxLayout()
-        left.setSpacing(8)
+        left.setSpacing(4)
         self.tempreture.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         self.tempreture.setObjectName("temprat")
 
-        self.description.setAlignment(Qt.AlignLeft)
+        self.description.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         self.description.setObjectName("decrpt")
+
+        left.addWidget(self.tempreture)
+        left.addWidget(self.description)
 
         right = QVBoxLayout()
         right.setSpacing(6)
         self.emoji.setAlignment(Qt.AlignCenter)
         self.emoji.setObjectName("emoji")
-
-        left.addWidget(self.tempreture)
-        left.addWidget(self.description)
         right.addWidget(self.emoji)
 
         result_row.addLayout(left, 2)
@@ -120,16 +125,15 @@ class WeatherApp(QWidget):
 
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setObjectName("status")
+        self.status_label.setWordWrap(True)
 
-        card_layout.addLayout(input_row)
+        card_layout.addLayout(city_row)
         card_layout.addLayout(result_row)
         card_layout.addWidget(self.status_label)
-
+        
         root.addWidget(header)
         root.addWidget(card)
 
-        # Stretch so UI looks balanced
-        root.addSpacerItem(QSpacerItem(20, 20, QSizePolicy.Minimum, QSizePolicy.Expanding))
 
         self.setLayout(root)
 
@@ -184,9 +188,16 @@ class WeatherApp(QWidget):
                 font-family: "Segoe UI Emoji";
             }
             QLabel#decrpt{
-                font-size: 26px;
+                font-size: 24px;
                 color: #dbeafe;
             }
+            QLabel#subtitle{
+                color: #c7d7ff;
+            }
+            QLabel#title{
+                color: #ffffff;
+            }
+
             QLabel#status{
                 font-size: 16px;
                 color: #fecaca;
